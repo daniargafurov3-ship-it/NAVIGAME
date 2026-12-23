@@ -72,6 +72,78 @@ button,.market-card,.row,.season-goal,.economy-card{ -webkit-tap-highlight-color
 .career-reset.confirm{background:#56232e;border-color:#ff7272;color:#fff}
 .market-empty{grid-column:1/-1;padding:26px 12px;text-align:center;border:1px dashed #35445a;border-radius:14px;color:var(--mute);font-size:12px}
 @media (prefers-reduced-motion:no-preference){.season-hero,.market-card,.economy-card{animation:riseIn .28s ease both}@keyframes riseIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+/* Плавающее меню */
+nav{bottom:calc(10px + env(safe-area-inset-bottom));width:min(calc(100% - 48px),340px);gap:4px;padding:6px;border:1px solid #ffffff1a;border-radius:24px;background:#151d2be6;box-shadow:0 10px 30px #0009}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border-radius:18px;font-size:10px;min-height:48px}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.decision-row button.sel{border-color:var(--yellow);color:var(--yellow)}
+/* Удобное меню, замены, результаты */
+body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+nav{width:calc(100% - 24px);max-width:460px;background:#151d2b;backdrop-filter:none}
+nav button{min-height:60px;font-size:13px}nav svg{width:24px;height:24px}
+.pl{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:7px;padding:8px 12px 8px 8px;min-height:64px;text-align:left;white-space:normal;border-radius:14px;border-left:3px solid var(--yellow)}
+.pl.bench{border-left-color:#526078}.pl>span:nth-child(2){flex:1;min-width:0}.pl b{display:block;font:400 16px 'Russo One',sans-serif}.pl small{display:block;font-size:11px;color:#aab7ca}.pl em{font:400 20px 'Russo One',sans-serif;color:var(--yellow)}.pl i{font-style:normal;font-size:20px;color:var(--mute)}
+.pl em.growth-up{color:var(--green)}.pl em.growth-down{color:var(--red)}.pl em.growth-same{color:var(--mute)}
+.ava{position:relative;flex:0 0 48px;height:48px;border-radius:10px;overflow:hidden;background:#2c3a50;display:grid;place-items:center;color:var(--yellow)}.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.shade{position:fixed;inset:0;z-index:20;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:680px;max-height:75%;overflow-y:auto;background:var(--panel);border-radius:22px 22px 0 0;padding:4px 14px calc(14px + env(safe-area-inset-bottom))}
+.close{display:block;width:100%;padding:14px;font-size:13px;margin-bottom:8px}
+.res{text-align:center;padding:16px;border-radius:20px;border:2px solid #6b3943;background:#24171e}.res.p1{border-color:var(--yellow);background:#332d0c}.res.p2,.res.p3{border-color:#8493ab;background:#1b2638}
+.res small{font-size:13px;color:#aab7ca}.res h3{margin:4px 0;font:400 22px 'Russo One',sans-serif}.medal{font-size:64px;line-height:1.2}.place{font:400 30px 'Russo One',sans-serif}.cash{font-size:18px;font-weight:800;color:var(--green)}
+.game{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:7px;border-radius:14px;background:#10251f;border:1px solid #2c6b54}.game.l{background:#2a171c;border-color:#70383f}.game i{font-style:normal;font-size:24px;color:var(--green)}.game.l i{color:var(--red)}.game span{flex:1}.game b{display:block;font-size:16px}.game small{font-size:12px;color:#aab7ca}.game em{font:400 26px 'Russo One',sans-serif;font-style:normal}
+/* Лёгкий сезон и анимация меню */
+.economy-grid.three{grid-template-columns:repeat(3,1fr)}.three .economy-card{text-align:center;padding:10px 4px}
+details{margin:8px 0;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:0 10px}summary{padding:15px 4px;font-weight:800;cursor:pointer}
+nav{gap:0}nav button{position:relative;z-index:1}nav button.on{background:transparent;border-color:transparent;box-shadow:none;color:#111}
+.slider{position:absolute;left:6px;top:6px;bottom:calc(6px);width:calc((100% - 12px)/4);border-radius:18px;background:var(--yellow);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+nav button.on svg{animation:hop .4s ease}@keyframes hop{50%{transform:translateY(-4px) scale(1.15)}}
+#view.enter{animation:slideIn .25s ease}@keyframes slideIn{from{opacity:0;transform:translateX(14px)}}
+@media(prefers-reduced-motion:reduce){.slider{transition:none}nav button.on svg,#view.enter{animation:none}}
+/* Итоги и общие анимации */
+.by{display:block;margin-top:3px;font:600 11px Rubik,sans-serif;letter-spacing:0;text-transform:none;color:#101319;text-decoration:none;opacity:.7}
+.sum{text-align:center;padding:18px 12px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.sum small{color:var(--mute);font-size:12px}.big-num{font:400 44px 'Russo One',sans-serif;margin:6px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr)}.stats b{display:block;font:400 20px 'Russo One',sans-serif}
+.list{margin:10px 0;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff0d;font-size:13px}.kv:last-child{border:0}details .kv{padding:10px 4px}
+.season-hero,.market-card,.economy-card{animation:none}
+@media(prefers-reduced-motion:no-preference){
+#view.enter{animation:none}
+#view.enter>*,#view.enter .market-card,#view.enter .list .kv{animation:up .4s cubic-bezier(.2,.8,.3,1) both}
+#view.enter>:nth-child(2),#view.enter .kv:nth-child(2){animation-delay:.05s}#view.enter>:nth-child(3),#view.enter .kv:nth-child(3){animation-delay:.1s}#view.enter>:nth-child(4),#view.enter .kv:nth-child(4){animation-delay:.15s}#view.enter>:nth-child(5),#view.enter .kv:nth-child(5){animation-delay:.2s}#view.enter>:nth-child(n+6),#view.enter .kv:nth-child(n+6){animation-delay:.25s}
+#view.enter .medal,#view.enter .big-num{animation:pop .6s .15s cubic-bezier(.3,1.6,.5,1) both}
+.shade{animation:fade .2s ease}.sheet{animation:sheet .3s cubic-bezier(.2,.8,.3,1)}
+details[open]>:not(summary){animation:up .25s ease both}
+.wallet{animation:fade .4s ease}button{transition:transform .12s}button:active{transform:scale(.95)}
+}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes pop{from{opacity:0;transform:scale(.4)}}@keyframes fade{from{opacity:0}}@keyframes sheet{from{transform:translateY(100%)}}
+.res .place{font-size:26px}
+/* Экран турнира */
+.dots{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-bottom:14px}.dots i{font-style:normal;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--panel2);color:var(--mute);font-size:13px}.dots .ok{background:#2d3a24}.dots .no{background:#3a1f25;color:var(--red)}.dots .now{outline:2px solid var(--yellow)}
+.thead{text-align:center;margin-bottom:6px}.thead small{color:var(--mute)}.thead h3{margin:2px 0;font:400 24px 'Russo One',sans-serif}
+h4{margin:14px 2px 8px;font-size:12px;color:#aab7ca}.step .list{margin:0}.kv.me{color:var(--yellow);font-weight:800}.kv.cut{border-bottom:2px dashed var(--green)!important}
+.step .res{margin-top:14px}
+@media(prefers-reduced-motion:no-preference){#view.enter>.step{animation:up .4s both}#view.enter>.step.s2{animation-delay:.6s}#view.enter>.step.s3{animation-delay:1.2s}#view.enter>.dots,#view.enter>.thead{animation:fade .2s both}#view.enter .medal{animation-delay:1.3s}}
+body.live header,body.live nav{display:none}body.live{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:30px}
+/* Магазин, прогресс, нижние кнопки */
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shop button{display:flex;flex-direction:column;align-items:center;gap:3px;white-space:normal;padding:12px 8px;border-radius:14px}.shop i{font-style:normal;font-size:28px}.shop b{font-size:13px}.shop small{font-size:10px;color:#aab7ca}.shop em{font-style:normal;font-size:13px;color:var(--yellow)}.shop .owned{opacity:1;border-color:var(--green)}.shop .owned em{color:var(--green)}
+.dock{position:fixed;left:0;right:0;bottom:0;max-width:680px;margin:auto;z-index:11;background:#090c12f2;border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}.dock .season-action{margin:0 0 6px;padding:13px}.dock .close{margin:0;padding:11px}
+body.live{padding-bottom:140px}
+.grow{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grow div{display:grid;grid-template-columns:1fr auto;padding:8px 10px;border-radius:11px;background:var(--panel);border:1px solid var(--line)}.grow b{font-size:13px}.grow span{grid-row:2;font-size:11px;color:var(--mute)}.grow em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:800;color:var(--mute)}.grow .up{border-color:#2c6b54}.grow .up em{color:var(--green)}.grow .down{border-color:#70383f}.grow .down em{color:var(--red)}
+.cups{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cups div{text-align:center;padding:7px 2px;border-radius:11px;background:var(--panel);min-width:0}.cups i{display:block;font-style:normal;font-size:20px;color:var(--red)}.cups small{display:block;font-size:9px;color:var(--mute)}
+.sum{padding:10px}.big-num{font-size:32px;margin:2px 0 8px}
+body.rep header{display:none}body.rep{padding-top:calc(12px + env(safe-area-inset-top))}
+.level{padding:14px;border:1px solid #594d24;border-radius:16px;background:linear-gradient(120deg,#302b18,#151b27);margin-bottom:10px}.level>div:first-child{display:flex;justify-content:space-between;gap:8px}.level small{color:#aab7ca;font-size:11px}.goal{margin-top:10px;font-weight:800}.goal em{font-style:normal;color:var(--green);float:right}
+.hlvl{position:relative;z-index:1;display:block;width:100%;margin-top:12px;padding:9px 12px;background:#101319;border:0;text-align:left}.hlvl span{display:flex;justify-content:space-between;gap:8px}.hlvl b{font-size:13px;color:var(--yellow)}.hlvl small{color:#aab7ca}.hlvl u{display:block;height:7px;margin-top:7px;background:#303c4e;border-radius:9px;overflow:hidden}.hlvl s{display:block;height:100%;background:var(--yellow)}
+.how{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.how b{width:100%;font-size:12px}.how span{padding:5px 9px;border-radius:8px;background:#0c1420;font-size:12px;font-weight:800}
+.xp{margin-top:6px;font-weight:800;color:var(--yellow)}.lvlup{margin-top:8px;padding:8px;border-radius:10px;background:var(--yellow);color:#111;font-weight:800}
+body.season .hlvl{display:none}
+.shade.alert{align-items:center;padding:20px;z-index:30}.news{width:100%;max-width:360px;text-align:center;padding:20px 18px 8px;border-radius:22px;background:var(--panel2);border:2px solid var(--yellow)}.news h3{font:400 22px 'Russo One',sans-serif;margin:6px 0}.news p{color:#c3ccda;font-size:14px}
+.rank summary{display:flex;align-items:center;gap:10px;list-style:none}.rank summary::-webkit-details-marker{display:none}.rank i{font:400 16px 'Russo One',sans-serif;font-style:normal;color:var(--mute);width:22px}.rank b{flex:1}.rank em{font-style:normal;font-size:12px}.rank span{font:400 18px 'Russo One',sans-serif;color:var(--yellow)}.rank .kv span{font:inherit;color:inherit}.rank .kv b{flex:none}.rank small{color:var(--mute)}.rank.me{border-color:var(--yellow)}
+
+.team-logo{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#ffffff12,#00000022);border:1px solid #ffffff16;overflow:hidden}
+.team-logo svg{width:34px;height:34px;display:block;filter:drop-shadow(0 2px 3px #0006)}
+.rank summary{min-height:54px}
+.rank summary b{min-width:0}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Russo+One&display=swap" rel="stylesheet">
 </head>
@@ -86,8 +158,10 @@ const rnd=(a,b)=>Math.floor(a+Math.random()*(b-a+1));
 const P=r=>r.split(';').map(x=>{const [nick,role,skill,age]=x.split(',');return {nick,role,skill:+skill,age:+age,form:0}});
 const NAVI='Aleksib,Капитан,76,29;w0nderful,Снайпер,87,22;makazze,Энтри,85,19;iM,Люркер,82,25;b1t,Опорник,86,23';
 const OTHERS='ZywOo,Снайпер,97,26;ropz,Люркер,91,27;flameZ,Энтри,89,23;mezii,Опорник,82,28;jL,Энтри,84,27;donk,Энтри,98,19;sh1ro,Снайпер,91,25;magixx,Опорник,82,23;zont1x,Опорник,80,22;tN1R,Люркер,83,25;m0NESY,Снайпер,95,21;NiKo,Энтри,92,29;kyousuke,Энтри,87,18;TeSeS,Опорник,82,26;karrigan,Капитан,74,36;torzsi,Снайпер,87,24;Spinx,Люркер,86,26;xertioN,Энтри,87,22;PR,Опорник,83,21;xelex,Люркер,82,19';
-const price=p=>Math.max(25000,Math.round((p.skill-60)**2*250*(p.age<22?1.25:1)*(p.age>=30?.78:1)/1000)*1000);
+const price=p=>Math.max(25000,Math.round(Math.max(0,p.skill-60)**3*35*(p.age<22?1.25:1)*(p.age>=30?.78:1)/1000)*1000);
 const wage=p=>Math.round((Math.round((p.skill-60)**2*.55/10)*10+850)*(p.wageMult||1));
+const pw=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?b:c;
+const pl=(n,a,b,c)=>n+' '+pw(n,a,b,c);
 const fmt=n=>'$'+n.toLocaleString('ru-RU');
 const market=()=>P(OTHERS).filter(p=>!S||!S.squad.some(q=>q.nick===p.nick));
 function fresh(){return {money:650000,week:1,season:1,pts:0,w:0,l:0,squad:P(NAVI),market:P(OTHERS),log:[],trophies:0,bestPlace:0,history:[],lastGrowth:[],goal:'win',chemistry:78,morale:70,reputation:35,sponsorTier:1,financeHistory:[],rivals:{},careerEvent:null,seasonCount:0,contracts:{},academyLevel:0,analysisLevel:0}}
@@ -97,27 +171,54 @@ if(!S||!Array.isArray(S.squad)||S.squad.length===0)S=fresh();
 else { const d=fresh(); S={...d,...S}; S.squad=S.squad.filter(p=>p&&typeof p.nick==='string').map(p=>({...p,skill:Number(p.skill)||70,age:Number(p.age)||20,form:Number(p.form)||0,role:p.role||'Игрок'})); if(!Array.isArray(S.market))S.market=d.market; if(!Array.isArray(S.log))S.log=[]; if(!Array.isArray(S.history))S.history=[]; if(!Array.isArray(S.lastGrowth))S.lastGrowth=[]; if(!Number.isFinite(S.trophies))S.trophies=0; if(!Number.isFinite(S.chemistry))S.chemistry=78; if(!Number.isFinite(S.morale))S.morale=70; if(!Number.isFinite(S.reputation))S.reputation=35; if(!Number.isFinite(S.sponsorTier))S.sponsorTier=1; if(!Array.isArray(S.financeHistory))S.financeHistory=[]; if(!S.rivals||typeof S.rivals!=='object')S.rivals={}; if(!S.contracts||typeof S.contracts!=='object')S.contracts={}; if(!Number.isFinite(S.seasonCount))S.seasonCount=S.season-1; if(!Number.isFinite(S.academyLevel))S.academyLevel=0; if(!Number.isFinite(S.analysisLevel))S.analysisLevel=0; }
 // Сохраняем динамику рынка между перезапусками, убирая только уже подписанных игроков.
 S.market=(Array.isArray(S.market)?S.market:P(OTHERS)).filter(p=>!S.squad.some(q=>q.nick===p.nick));
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){S.run=seasonRun&&seasonRun.running?seasonRun:null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const headerEl=document.getElementById('headerContent');
 const viewEl=document.getElementById('view');
 const navEl=document.getElementById('nav');
+S.money=Math.max(0,S.money);S.fired=false;
 let tab='team';
+
 const starters=()=>S.squad.slice(0,5);
 function power(){
   const five=starters();
   const base=five.reduce((s,p)=>s+p.skill+p.form,0)/5;
   return Math.round(base-(5-new Set(five.map(p=>p.role)).size)*1.5 + (S.chemistry-70)*.04 + (S.morale-60)*.02);
 }
-const EVENTS=[
-  {name:'BLAST Bounty',kind:'Открытая сетка · 8 команд',mode:'playoff',prize:55000},
-  {name:'IEM Kraków',kind:'Две группы · плей-офф',mode:'groups',prize:70000},
-  {name:'PGL Masters',kind:'Swiss · 3 раунда · топ-4',mode:'swiss',prize:60000},
-  {name:'ESL Pro League',kind:'Две группы · плей-офф',mode:'groups',prize:65000},
-  {name:'BLAST Open',kind:'Открытая сетка · 8 команд',mode:'playoff',prize:60000},
-  {name:'Esports World Cup',kind:'Две группы · плей-офф',mode:'groups',prize:90000},
-  {name:'IEM Cologne',kind:'Swiss · 3 раунда · топ-4',mode:'swiss',prize:85000},
-  {name:'CS2 Major',kind:'Swiss · 3 раунда · плей-офф',mode:'swiss',prize:150000}
-];
+const eventCalendar=()=>{
+  const calendars=[
+    [
+      {name:'BLAST Bounty',kind:'Открытая сетка · 8 команд',mode:'playoff',prize:55000},
+      {name:'IEM Kraków',kind:'Две группы · плей-офф',mode:'groups',prize:70000},
+      {name:'PGL Cluj-Napoca',kind:'Swiss · 3 раунда · топ-4',mode:'swiss',prize:60000},
+      {name:'ESL Pro League',kind:'Две группы · плей-офф',mode:'groups',prize:65000},
+      {name:'BLAST Open Rotterdam',kind:'Открытая сетка · 8 команд',mode:'playoff',prize:60000},
+      {name:'Esports World Cup',kind:'Две группы · плей-офф',mode:'groups',prize:90000},
+      {name:'IEM Cologne',kind:'Swiss · 3 раунда · топ-4',mode:'swiss',prize:85000},
+      {name:'StarLadder Major',kind:'Swiss · плей-офф',mode:'swiss',prize:150000}
+    ],
+    [
+      {name:'PGL Bucharest',kind:'Swiss · 3 раунда · топ-4',mode:'swiss',prize:60000},
+      {name:'IEM Dallas',kind:'Две группы · плей-офф',mode:'groups',prize:75000},
+      {name:'BLAST Rivals',kind:'Открытая сетка · 8 команд',mode:'playoff',prize:65000},
+      {name:'Thunderpick World Championship',kind:'Две группы · плей-офф',mode:'groups',prize:70000},
+      {name:'IEM Chengdu',kind:'Две группы · плей-офф',mode:'groups',prize:70000},
+      {name:'BLAST Open Lisbon',kind:'Открытая сетка · 8 команд',mode:'playoff',prize:65000},
+      {name:'IEM Rio',kind:'Swiss · 3 раунда · топ-4',mode:'swiss',prize:85000},
+      {name:'Perfect World Major',kind:'Swiss · плей-офф',mode:'swiss',prize:160000}
+    ],
+    [
+      {name:'ESL Pro League',kind:'Две группы · плей-офф',mode:'groups',prize:70000},
+      {name:'IEM Katowice',kind:'Swiss · 3 раунда · топ-4',mode:'swiss',prize:90000},
+      {name:'PGL Astana',kind:'Swiss · 3 раунда · топ-4',mode:'swiss',prize:65000},
+      {name:'BLAST Open London',kind:'Открытая сетка · 8 команд',mode:'playoff',prize:65000},
+      {name:'IEM Melbourne',kind:'Две группы · плей-офф',mode:'groups',prize:75000},
+      {name:'Esports World Cup',kind:'Две группы · плей-офф',mode:'groups',prize:95000},
+      {name:'BLAST Rivals',kind:'Открытая сетка · 8 команд',mode:'playoff',prize:70000},
+      {name:'CS2 Major',kind:'Swiss · плей-офф',mode:'swiss',prize:170000}
+    ]
+  ];
+  return calendars[(Math.max(1,S.season)-1)%calendars.length];
+};
 const CLUBS=[
   ['VITALITY',94],['SPIRIT',93],['FAZE',89],['MOUZ',88],['G2',87],['FALCONS',91],['FURIA',88],['THE MONGOLZ',86],['AURORA',85],['ASTRALIS',83],['LIQUID',82],['GamerLegion',81],['HEROIC',82],['NIP',79],['BIG',80]
 ];
@@ -134,10 +235,10 @@ function simulateMatch(a,b){
   return {a:a.name,b:b.name,score:`${aw}:${bw}`,maps,winner:winner.name,loser:loser.name,upset:winner.rating<loser.rating-5};
 }
 function makeEvent(ev,index){
-  const own={name:'NAVI',rating:power()+5+(S.chemistry-70)*.10+(S.morale-60)*.06+(S.analysisLevel||0)*1.5+rnd(-3,3),own:true};
-  const pool=CLUBS.map(([name,rating])=>({name,rating:rating+(S.rivals[name]||0)+rnd(-2,2)}));
+  const own={name:'NAVI',rating:power()+2+(S.chemistry-70)*.10+(S.morale-60)*.06+(S.analysisLevel||0)*1.5+(S.up?.coach?2:0)+Math.min(6,(mlvl()-1)*.6)+rnd(-3,3),own:true};
+  const pool=Object.keys(teams()).map(name=>({name,rating:strength(name)+rnd(-2,2)}));
   const field=[own,...pool.sort(()=>Math.random()-.5).slice(0,7)];
-  let rounds=[],playoffTeams=[],place=5;
+  let rounds=[],playoffTeams=[],place=5,table0=[];
   const markStage=(matches,stage)=>matches.map(m=>(m.stage=stage,m));
   const runBracket=(teams)=>{
     let current=teams;
@@ -159,6 +260,7 @@ function makeEvent(ev,index){
       rounds.push({name:`Группа ${g?'B':'A'}`,matches});
       table.sort((a,b)=>b.points-a.points||b.rating-a.rating);groupResults.push(table);
     }
+    table0=groupResults[0].map(t=>[t.name,t.points/3]);
     playoffTeams=[groupResults[0][0],groupResults[1][1],groupResults[1][0],groupResults[0][1]];
   }else if(ev.mode==='swiss'){
     const table=field.map(t=>({...t,swissWins:0,opponents:[]}));
@@ -174,7 +276,7 @@ function makeEvent(ev,index){
       }
       rounds.push({name:`Swiss · раунд ${r+1}`,matches});
     }
-    playoffTeams=table.slice().sort((a,b)=>b.swissWins-a.swissWins||b.rating-a.rating).slice(0,4);
+    const st=table.slice().sort((a,b)=>b.swissWins-a.swissWins||b.rating-a.rating);table0=st.map(t=>[t.name,t.swissWins]);playoffTeams=st.slice(0,4);
   }else{
     // Классическая сетка на вылет: четвертьфиналы, полуфиналы, финал.
     let current=field;
@@ -192,11 +294,13 @@ function makeEvent(ev,index){
   else if(navInPlayoffs)place=3;
   else place=5;
   const mvp=place===1?S.squad.slice(0,5).sort((a,b)=>(b.skill+b.form+rnd(0,8))-(a.skill+a.form+rnd(0,8)))[0]?.nick:`Игрок ${final.winner}`;
-  return {name:ev.name,kind:ev.kind,mode:ev.mode,prize:ev.prize,rounds,place,navMatch,mvp,final:final.winner,runner:final.loser,upsets:allMatches.filter(m=>m.upset).length};
+  return {table:table0,name:ev.name,kind:ev.kind,mode:ev.mode,prize:ev.prize,rounds,place,navMatch,mvp,final:final.winner,runner:final.loser,upsets:allMatches.filter(m=>m.upset).length};
 }
 function runSeason(){
   if(seasonRun?.running)return;
-  const events=EVENTS.map(makeEvent);
+  if(S.fired)return;
+  S.pts=0;S.w=0;S.l=0;
+  const events=eventCalendar().map(makeEvent);
   seasonRun={events,index:0,running:true,totalPrize:0,wins:0,losses:0,top:0,participation:0,seasonStartMoney:S.money};
   tab='match';render();showSeasonEvent();
 }
@@ -211,9 +315,12 @@ function showSeasonEvent(){
   else if(ev.place===3){seasonRun.totalPrize+=Math.round(ev.prize*.2);S.money+=Math.round(ev.prize*.2);}
   seasonRun.top+=ev.place===1?1:0;
   seasonRun.participation+=9000; S.money+=9000;
+  S.pts+=[0,100,60,30,10,10][ev.place]||10;S.w=seasonRun.wins;S.l=seasonRun.losses;
+  progress(ev);
+  formUpdate(ev);
   seasonRun.index++;
-  save();render();
-  seasonTimer=setTimeout(showSeasonEvent,2600);
+  save();if(document.activeElement?.id!=='marketSearch')render();
+  window.scrollTo?.(0,0);
 }
 function finishSeason(){
   clearTimeout(seasonTimer);
@@ -233,7 +340,7 @@ function finishSeason(){
   });
   const wins=seasonRun.wins,losses=seasonRun.losses,champ=seasonRun.top;
   // Финансовая модель: спонсор, призовые, участие, зарплаты и инфраструктура.
-  const sponsorBase=[0,125000,190000,275000,390000][Math.min(4,S.sponsorTier||1)];
+  const sponsorBase=[0,125000,190000,275000,390000][Math.min(4,S.sponsorTier||1)]+(S.up?.media?60000:0);
   const sponsorBonus=champ>=3?130000:champ>=2?85000:champ>=1?45000:0;
   const salaryCost=S.squad.reduce((sum,p)=>sum+wage(p),0)*42;
   const staffCost=65000+Math.round((S.reputation||35)*350)+(S.analysisLevel||0)*30000;
@@ -246,26 +353,28 @@ function finishSeason(){
   S.sponsorTier=Math.max(1,Math.min(4,1+Math.floor((S.reputation-25)/20)));
   S.morale=Math.max(20,Math.min(100,S.morale+(champ>=2?12:champ===1?7:-10)+(wins-losses>4?4:0)));
   // Сыгранность постепенно восстанавливается после сезона; недавние трансферы всё ещё требуют адаптации.
-  S.chemistry=Math.max(35,Math.min(100,S.chemistry+6));
+  S.chemistry=Math.max(35,Math.min(100,S.chemistry+6+(S.up?.chef?6:0)));
+  if(S.up?.psy)S.morale=Math.min(100,S.morale+10);
   // Контракты дорожают по мере роста рейтинга, а возрастные игроки могут потерять рынок.
   S.squad.forEach(p=>{const key=p.nick,years=S.contracts[key]||2;if(years<=1){p.wageMult=(p.wageMult||1)*1.15;S.contracts[key]=2;S.log.unshift(`${p.nick} продлил контракт на новых условиях: зарплата выросла на 15%.`);}else S.contracts[key]=years-1;});
   // Конкуренты меняются от сезона к сезону: часть команд усиливается, часть теряет форму.
-  CLUBS.forEach(([name])=>{S.rivals[name]=Math.max(-7,Math.min(7,(S.rivals[name]||0)+rnd(-2,2)));});
-  S.market=P(OTHERS).filter(p=>!S.squad.some(q=>q.nick===p.nick)).map(p=>({...p,age:p.age+1,skill:Math.max(60,Math.min(98,p.skill+(p.age<23?rnd(0,2):p.age>=29?-rnd(0,2):rnd(-1,1))))}));
+  evolve();
+  S.market=S.market.filter(p=>!S.squad.some(q=>q.nick===p.nick)).map(p=>({...p,age:p.age+1,skill:Math.max(60,Math.min(98,p.skill+(p.age<23?rnd(0,2):p.age>=29?-rnd(0,2):rnd(-1,1))))}));
   const seasonSummary={season:S.season,champ,prize:seasonRun.totalPrize,participation:seasonRun.participation,sponsorBase,sponsorBonus,salaryCost,staffCost,income,expenses,net,moneyAfter:S.money,chemistry:S.chemistry,morale:S.morale,reputation:S.reputation,wins,losses,events:seasonRun.events.map(e=>({name:e.name,place:e.place,final:e.final,runner:e.runner,mvp:e.mvp}))};
   S.financeHistory.unshift({season:S.season,income,expenses,net,money:S.money});S.financeHistory=S.financeHistory.slice(0,8);
   S.history.unshift(seasonSummary);S.history=S.history.slice(0,8);
   S.log.unshift(`Сезон ${S.season}: ${champ} титулов · ${fmt(net)} ${net>=0?'прибыль':'убыток'}`);S.log=S.log.slice(0,10);
-  S.season++; S.seasonCount++; S.week=1;S.pts=0;S.w=wins;S.l=losses;
+  S.season++; S.seasonCount++; S.week=1;S.w=wins;S.l=losses;
   // Случайное событие межсезонья создаёт новое решение и меняет финансовое положение.
   const events=[
     {title:'Новый спонсор',text:'Бренд заинтересовался NAVI. Дополнительный контракт принёс $45 000.',cash:45000,chem:0,morale:2},
     {title:'Смена меты',text:'Команде пришлось перестраивать тактики. Сыгранность временно снизилась.',cash:0,chem:-8,morale:-2},
-    {title:'Удачный буткемп',text:'Игроки отлично поработали вместе. Командная химия выросла.',cash:-25000,chem:10,morale:5},
     {title:'Рост популярности',text:'Мерч и активность фанатов принесли дополнительные доходы.',cash:30000,chem:0,morale:3},
     {title:'Проблемы с контрактом',text:'Агент одного из игроков добился повышения зарплаты. Дополнительные расходы $30 000.',cash:-30000,chem:0,morale:-1}
   ];
   S.careerEvent=events[rnd(0,events.length-1)];seasonSummary.offseasonEvent=S.careerEvent.title;S.money+=S.careerEvent.cash;S.chemistry=Math.max(30,Math.min(100,S.chemistry+S.careerEvent.chem));S.morale=Math.max(15,Math.min(100,S.morale+S.careerEvent.morale));
+  S.money=Math.max(0,S.money);
+  incident();
   seasonRun={...seasonRun,running:false,summary:seasonSummary};
   save();render();
 }
@@ -278,22 +387,107 @@ function swap(i){
   else{[S.squad[pick],S.squad[i]]=[S.squad[i],S.squad[pick]];pick=null;S.chemistry=Math.max(30,S.chemistry-2)}
 }
 function buy(i){
-  const p=S.market[i]; if(!p||S.money<price(p)+Math.round(price(p)*.08)||S.squad.length>=8||seasonRun?.running)return;
+  const p=S.market[i]; if(!p||mlvl()<need(p)||S.money<price(p)+Math.round(price(p)*.08)||S.squad.length>=8||seasonRun?.running)return;
   const fee=Math.round(price(p)*.08),total=price(p)+fee; if(S.money<total)return;
   S.money-=total; const signed={...p,form:0,wageMult:1};
-  // Новичок автоматически попадает в основу, если он сильнее слабейшего стартера.
-  const weakestIndex=S.squad.slice(0,5).reduce((wi,x,j)=>x.skill+ x.form < S.squad[wi].skill+S.squad[wi].form?j:wi,0);
-  const weakest=S.squad[weakestIndex];
-  if(signed.skill>=weakest.skill-2){S.squad[weakestIndex]=signed;S.squad.push(weakest);}else S.squad.push(signed);
+  // Новичок встаёт в основу только вместо более слабого игрока своей роли.
+  const j=S.squad.slice(0,5).findIndex(x=>x.role===signed.role&&signed.skill>x.skill+x.form);
+  if(j>=0){const old=S.squad[j];S.squad[j]=signed;S.squad.push(old);}else S.squad.push(signed);
   S.market.splice(i,1);S.chemistry=Math.max(30,S.chemistry-13);S.morale=Math.max(20,S.morale-3);
   S.contracts[signed.nick]=3; S.log.unshift(`Трансфер: подписан ${signed.nick} за ${fmt(total)}.`);S.log=S.log.slice(0,10);
 }
 function sell(i){
   if(S.squad.length<=5||!!seasonRun?.running)return;const p=S.squad[i];if(!p)return;
-  const fee=Math.round(price(p)*.65);S.money+=fee;S.squad.splice(i,1);delete S.contracts[p.nick];pick=null;
+  const fee=Math.round(price(p)*.65);S.money+=fee;S.market.push({...p,form:0,wageMult:1});S.squad.splice(i,1);delete S.contracts[p.nick];pick=null;
   S.chemistry=Math.max(30,S.chemistry-8);S.morale=Math.max(15,S.morale-5);S.log.unshift(`Продан ${p.nick}: +${fmt(fee)}.`);S.log=S.log.slice(0,10);
 }
+const SHOP=[
+  ['academy','🎓','Академия','Молодые растут быстрее',160000,2],
+  ['analysis','📊','Аналитики','+сила, $30 000 за сезон',120000,2],
+  ['coach','🧠','Топ-тренер','+2 к силе в матчах',250000,1],
+  ['psy','🧘','Психолог','+10 морали за сезон',90000,1],
+  ['chef','🍣','Личный повар','+6 сыгранности за сезон',70000,1],
+  ['media','📱','Медиаотдел','+$60 000 от спонсора',150000,1]
+];
+const level=id=>id==='academy'?S.academyLevel:id==='analysis'?S.analysisLevel:(S.up?.[id]||0);
+const mlvl=()=>1+Math.floor((S.xp||0)/300);
+const need=p=>p.skill>=95?6:p.skill>=90?3:1;
+const has=n=>S.ach&&S.ach[n];
+const ACH=[
+  ['first','Первый кубок',50000,()=>S.trophies>=1],
+  ['five','5 кубков',100000,()=>S.trophies>=5],
+  ['cologne','Выиграть IEM Cologne',120000,e=>e.name==='IEM Cologne'&&e.place===1],
+  ['major','Выиграть CS2 Major',250000,e=>e.name==='CS2 Major'&&e.place===1],
+  ['treble','3 кубка за сезон',200000,()=>seasonRun.top>=3],
+  ['star','Звезда 95+ в составе',100000,()=>S.squad.some(p=>p.skill>=95)],
+  ['ten','10 кубков',300000,()=>S.trophies>=10],
+  ['legend','Легенда: 25 кубков',1000000,()=>S.trophies>=25]
+];
+function progress(ev){
+  S.xp=(S.xp||0)+([0,100,60,35][ev.place]||15);
+  ACH.forEach(([id,name,cash,ok])=>{if(!has(id)&&ok(ev)){S.ach={...S.ach,[id]:1};S.money+=cash;}});
+}
+// Редкие происшествия между сезонами
+function leave(i){
+  const p=S.squad[i];S.squad.splice(i,1);delete S.contracts[p.nick];S.market.push({...p,form:0,wageMult:1});pick=null;
+  let next;
+  if(S.squad.length>=5){next=S.squad.splice(4,1)[0];}
+  else{const nick=['kid1','nova','frostik','zerg','l1ght','wolfy','saber','mint'].find(n=>!S.squad.some(q=>q.nick===n)&&!S.market.some(q=>q.nick===n))||'junior'+S.season;next={nick,role:p.role,skill:rnd(70,78),age:rnd(17,19),form:0};}
+  S.squad.splice(Math.min(i,4),0,next);S.chemistry=Math.max(30,S.chemistry-12);
+  return next.nick;
+}
+function incident(force){
+  if(!force&&Math.random()>.3)return;
+  const i=rnd(0,4),p=S.squad[i],n=p.nick,type=force||['quit','buyout','burnout','conflict','boom'][rnd(0,4)];
+  let a;
+  if(type==='quit'){const x=leave(i);a=['💔','Контракт разорван',`${n} разорвал контракт и ушёл без компенсации. Его место занял ${x}.`];}
+  else if(type==='buyout'){const sum=Math.round(price(p)*.5),x=leave(i);S.money+=sum;a=['🕵️','Тайный выкуп',`${n} выкупили за спиной у клуба. Компенсация ${fmt(sum)}. Его место занял ${x}.`];}
+  else if(type==='burnout'){p.skill=Math.max(55,p.skill-4);a=['🥵','Выгорание',`${n} выгорел после тяжёлого сезона: −4 OVR.`];}
+  else if(type==='conflict'){S.chemistry=Math.max(30,S.chemistry-20);S.morale=Math.max(20,S.morale-10);a=['💥','Скандал в команде',`${n} поругался с тиммейтами. Сыгранность −20, мораль −10.`];}
+  else{p.skill=Math.min(99,p.skill+4);a=['🚀','Прорыв',`${n} всё межсезонье не вылезал с сервера: +4 OVR.`];}
+  S.alert=a;S.log.unshift(a[2]);S.log=S.log.slice(0,10);
+}
+// Соперники: составы по рейтингу HLTV от 7.12.2026, OVR и возраст — игровые оценки
+const ROSTERS={
+ FURIA:'FalleN,80,35;yuurih,92,26;YEKINDAR,89,27;KSCERATO,93,27;molodoy,94,21',
+ MOUZ:'torzsi,87,24;Spinx,86,26;xertioN,87,22;PR,83,21;xelex,82,19',
+ SPIRIT:'sh1ro,91,25;magixx,82,23;tN1R,83,25;zont1x,80,22;donk,98,19',
+ VITALITY:'apEX,80,33;ropz,91,27;ZywOo,97,26;flameZ,89,23;mezii,82,28',
+ FALCONS:'karrigan,74,36;NiKo,92,29;TeSeS,82,26;m0NESY,95,21;kyousuke,87,18',
+ AURORA:'XANTARES,89,31;woxic,82,28;Jimpphat,85,20;kyxsan,80,26;Wicadia,87,21',
+ BETBOOM:'Boombl4,81,28;zorte,83,26;S1ren,84,24;d1Ledez,85,22;Magnojez,84,21',
+ FUT:'SunPayus,86,27;xfl0ud,81,24;dem0n,82,21;Krabeni,84,20;dziugss,82,20',
+ 'THE MONGOLZ':'nin9,80,26;bLitz,81,24;Techno,85,22;910,87,23;cobrazera,82,20',
+ G2:'huNter-,82,30;NertZ,85,27;r1nkle,82,22;HeavyGod,86,23;MATYS,85,22',
+ NEMIGA:'KaiR0N-,80,22;Xant3r,81,22;robo,79,20;khaN,80,19;syph0,79,19',
+ '1WIN':'Ax1Le,85,24;nafany,77,25;BELCHONOKK,81,22;fame,82,23;ArtFr0st,83,19',
+ PARIVISION:'HObbit,80,32;FL1T,83,26;Jame,85,28;xiELO,83,21;zweih,84,23',
+ LIQUID:'NAF,82,29;EliGE,87,29;malbsMd,84,24;JT,77,28;Jorko,81,19'
+};
+const teams=()=>S.teams||(S.teams=Object.fromEntries(Object.entries(ROSTERS).map(([n,l])=>[n,l.split(';').map(x=>{const [nick,skill,age]=x.split(',');return {nick,skill:+skill,age:+age}})])));
+const roster=n=>teams()[n].map(p=>S.squad.some(q=>q.nick===p.nick)?{nick:'замена',skill:80,age:20}:(S.market.find(q=>q.nick===p.nick)||p));
+const strength=n=>roster(n).reduce((a,p)=>a+p.skill,0)/5+4.5+Math.min(6,(S.trophies||0)*.4)+((S.mom||{})[n]||0);
+const navStr=()=>power()+2+(S.chemistry-70)*.1+(S.morale-60)*.06+(S.analysisLevel||0)*1.5+(S.up?.coach?2:0)+Math.min(6,(mlvl()-1)*.6);
+const table10=()=>[...Object.keys(teams()).map(n=>[n,strength(n)]),['NAVI',navStr()]].sort((a,b)=>b[1]-a[1]);
+function formUpdate(ev){
+  S.prevRank=table10().map(x=>x[0]);S.mom=S.mom||{};
+  Object.keys(teams()).forEach(n=>{const d=ev.final===n?2:ev.runner===n?1:-.3;S.mom[n]=Math.max(-4,Math.min(4,(S.mom[n]||0)*.85+d+rnd(-5,5)/10));});
+}
+function evolve(){
+  const names=Object.keys(teams());S.news=[];
+  names.forEach(n=>S.teams[n].forEach((p,i)=>{
+    p.age++;p.skill=Math.max(70,Math.min(98,p.skill+(p.age<=22?rnd(0,2):p.age>=30?-rnd(0,2):rnd(-1,1))));
+    if(p.age>=34&&Math.random()<.4){const nick=['nova','frostik','zerg','l1ght','wolfy','saber','mint','volt'][rnd(0,7)]+S.season;S.news.push(`${n}: ${p.nick} завершил карьеру, пришёл ${nick}`);S.teams[n][i]={nick,skill:rnd(76,88),age:18};}
+  }));
+  for(let k=0;k<2;k++){
+    const a=names[rnd(0,names.length-1)],b=names[rnd(0,names.length-1)],i=rnd(0,4);
+    if(a===b)continue;const x=S.teams[a][i],y=S.teams[b][i];S.teams[a][i]=y;S.teams[b][i]=x;
+    S.news.push(`${x.nick} перешёл в ${b}, ${y.nick} — в ${a}`);
+  }
+}
 function invest(type){
+  const it=SHOP.find(x=>x[0]===type);
+  if(it&&!['academy','analysis'].includes(type)&&!level(type)&&S.money>=it[4]){S.money-=it[4];S.up={...S.up,[type]:1};}
   if(type==='academy'&&S.academyLevel<2&&S.money>=160000){S.money-=160000;S.academyLevel++;S.log.unshift('Улучшена академия: молодые игроки будут быстрее развиваться.');}
   if(type==='analysis'&&S.analysisLevel<2&&S.money>=120000){S.money-=120000;S.analysisLevel++;S.log.unshift('Усилен аналитический штаб: команда лучше готовится к турнирам.');}
   S.log=S.log.slice(0,10);save();render();
@@ -327,36 +521,91 @@ const HLTV={
   ZywOo:'https://www.hltv.org/player/11893/zywoo',ropz:'https://www.hltv.org/player/11816/ropz',donk:'https://www.hltv.org/player/21167/donk',sh1ro:'https://www.hltv.org/player/16920/sh1ro',m0NESY:'https://www.hltv.org/player/19230/m0nesy',NiKo:'https://www.hltv.org/player/3741/niko',torzsi:'https://www.hltv.org/player/18072/torzsi',xertioN:'https://www.hltv.org/player/20312/xertion',kyousuke:'https://www.hltv.org/player/24177/kyousuke',TeSeS:'https://www.hltv.org/player/12018/teses',magixx:'https://www.hltv.org/player/18317/magixx',zont1x:'https://www.hltv.org/player/20423/zont1x',tN1R:'https://www.hltv.org/player/19808/tn1r',Spinx:'https://www.hltv.org/player/18221/spinx',PR:'https://www.hltv.org/player/22279/pr',xelex:'https://www.hltv.org/player/24457/xelex',mezii:'https://www.hltv.org/player/18462/mezii',jL:'https://www.hltv.org/player/19206/jl',flameZ:'https://www.hltv.org/player/16693/flamez',karrigan:'https://www.hltv.org/player/429/karrigan'
 };
 const credits=()=>'<div class="credits">Фотографии основного состава: <a href="https://www.hltv.org/team/4608/natus-vincere" target="_blank">HLTV.org</a>. Нажми на имя игрока, чтобы открыть его профиль.</div>';
-const info=p=>`<div class="ph">${p.nick.slice(0,2)}${PHOTO[p.nick]?`<img src="${PHOTO[p.nick]}" alt="${p.nick}" loading="lazy" onerror="this.remove()">`:''}</div><div class="player-meta"><div class="player-head"><b>${p.nick}</b><span class="rating">${p.skill} OVR</span></div><div class="role">${p.role} · ${p.age} лет</div><div class="player-sub">Форма ${p.form>0?'+':''}${p.form} · Зарплата ${fmt(wage(p))}/нед. · Контракт ${S.contracts[p.nick]||2} г.<br>${HLTV[p.nick]?`<a href="${HLTV[p.nick]}" target="_blank">Профиль HLTV ↗</a>`:'Игрок рынка'}</div></div>`;
+const info=p=>`<div class="ph">${p.nick.slice(0,2)}${PHOTO[p.nick]?`<img src="${PHOTO[p.nick]}" alt="${p.nick}" loading="lazy" onerror="this.remove()">`:''}</div><div class="player-meta"><div class="player-head"><b>${p.nick}</b><span class="rating">${p.skill} OVR</span></div><div class="role">${p.role} · ${pl(p.age,'год','года','лет')}</div><div class="player-sub">Форма ${p.form>0?'+':''}${p.form} · Зарплата ${fmt(wage(p))}/нед. · Контракт ${S.contracts[p.nick]||2} г.<br>${HLTV[p.nick]?`<a href="${HLTV[p.nick]}" target="_blank">Профиль HLTV ↗</a>`:'Игрок рынка'}</div></div>`;
 let marketSearch=''; let marketSort='rating';
-const marketCard=(p,i)=>`<article class="market-card"><div class="market-photo">${p.nick.slice(0,2)}${PHOTO[p.nick]?`<img src="${PHOTO[p.nick]}" alt="${p.nick}" loading="lazy" onerror="this.remove()">`:''}<span class="team-tag">${marketTeam(p.nick)}</span></div><div class="market-body"><div class="market-name"><b>${p.nick}</b><span class="rating">${p.skill}</span></div><div class="market-role">${p.role}</div><div class="market-age">${p.age} лет · ${wage(p).toLocaleString('ru-RU')} / нед.</div><div class="market-price">${fmt(price(p)+Math.round(price(p)*.08))}</div><div class="market-age">Цена с агентскими · зарплата ${fmt(wage(p))}/нед.</div>${btn('buy',i,'Подписать',S.money<price(p)+Math.round(price(p)*.08)||S.squad.length>=8||!!seasonRun?.running)}${HLTV[p.nick]?`<a class="market-profile" href="${HLTV[p.nick]}" target="_blank">Профиль HLTV ↗</a>`:''}</div></article>`;
-function marketTeam(n){if(['ZywOo','ropz','flameZ','mezii'].includes(n))return 'VITALITY';if(['donk','sh1ro','magixx','zont1x','tN1R'].includes(n))return 'SPIRIT';if(['m0NESY','NiKo','kyousuke','TeSeS','karrigan'].includes(n))return 'FALCONS';if(['torzsi','Spinx','xertioN','PR','xelex'].includes(n))return 'MOUZ';return 'FREE AGENT';}
+const face=p=>`<span class="ava">${p.nick.slice(0,2)}${PHOTO[p.nick]?`<img src="${PHOTO[p.nick]}" alt="" onerror="this.remove()">`:''}</span>`;
+const marketCard=(p,i)=>`<article class="market-card"><div class="market-photo">${p.nick.slice(0,2)}${PHOTO[p.nick]?`<img src="${PHOTO[p.nick]}" alt="${p.nick}" loading="lazy" onerror="this.remove()">`:''}<span class="team-tag">${marketTeam(p.nick)}</span></div><div class="market-body"><div class="market-name"><b>${p.nick}</b><span class="rating">${p.skill}</span></div><div class="market-role">${p.role}</div><div class="market-age">${pl(p.age,'год','года','лет')}</div><div class="market-price">${fmt(price(p)+Math.round(price(p)*.08))}</div><div class="market-age">Цена с агентскими · зарплата ${fmt(wage(p))}/нед.</div>${btn('buy',i,mlvl()<need(p)?'🔒 Уровень '+need(p):'Подписать',mlvl()<need(p)||S.money<price(p)+Math.round(price(p)*.08)||S.squad.length>=8||!!seasonRun?.running)}${HLTV[p.nick]?`<a class="market-profile" href="${HLTV[p.nick]}" target="_blank">Профиль HLTV ↗</a>`:''}</div></article>`;
+function marketTeam(n){return Object.keys(teams()).find(t=>teams()[t].some(p=>p.nick===n))||'FREE AGENT';}
 const btn=(act,i,text,off)=>`<button data-a="${act}" data-i="${i}" ${off?'disabled':''}>${text}</button>`;
+
+// Векторные клубные эмблемы: компактные отличительные знаки для списка топ-10.
+const CLUB_MARKS={
+  NAVI:['N',' #f5df00','#111'],VITALITY:['V','#f3c928','#111'],SPIRIT:['S','#e8e8ed','#141a25'],
+  FAZE:['F','#d92736','#fff'],MOUZ:['M','#df4651','#fff'],G2:['G','#e9e9ee','#10131a'],
+  FALCONS:['F','#d9dce4','#151b29'],FURIA:['F','#d9dce4','#111827'], 'THE MONGOLZ':['M','#d7b24a','#141414'],
+  AURORA:['A','#9c75ff','#fff'],ASTRALIS:['A','#e54848','#fff'],LIQUID:['L','#4b9de8','#fff'],
+  GamerLegion:['G','#d8e2f2','#18202c'],HEROIC:['H','#ef4d4d','#fff'],NIP:['N','#d9d9e0','#141820'],
+  BIG:['B','#e3e7ed','#18202a'],BETBOOM:['B','#f0c94b','#111'],FUT:['F','#f4f4f5','#111'],
+  NEMIGA:['N','#b6a2ff','#111'],'1WIN':['1','#d9e2f2','#121722'],PARIVISION:['P','#a7b6ff','#111']
+};
+function teamLogo(name){
+  const [mark,bg,fg]=CLUB_MARKS[name]||[String(name).slice(0,1).toUpperCase(),'#59677e','#fff'];
+  return `<span class="team-logo" style="--logo-bg:${bg};--logo-fg:${fg}" aria-label="Эмблема ${name}"><svg viewBox="0 0 44 44" role="img"><path d="M22 2 40 12v20L22 42 4 32V12z" fill="var(--logo-bg)" stroke="#ffffff35" stroke-width="1.5"/><path d="M22 7 35 14v16L22 37 9 30V14z" fill="none" stroke="var(--logo-fg)" stroke-opacity=".35" stroke-width="1.3"/><text x="22" y="28" text-anchor="middle" fill="var(--logo-fg)" font-size="${mark.length>1?13:22}" font-weight="900" font-family="Arial,sans-serif">${mark}</text></svg></span>`;
+}
 const views={
-  team:()=>`<h2>Состав <span class="count">СИЛА КОМАНДЫ ${power()}</span></h2>`+S.squad.map((p,i)=>(i===5?'<h2>Запас</h2>':'')+`<div class="row">${info(p)}${btn('swap',i,pick===i?'Выбран':pick===null?'Замена':'Сюда')}</div>`).join('')+'<small>Замена: нажми на двух игроков. Одинаковые роли в основе снижают силу.</small>',
-  market:()=>{const list=S.market.map((p,i)=>({p,i})).filter(x=>x.p.nick.toLowerCase().includes(marketSearch.trim().toLowerCase()));list.sort((a,b)=>marketSort==='price'?price(a.p)-price(b.p):marketSort==='age'?a.p.age-b.p.age:b.p.skill-a.p.skill);return `<h2>Трансферный рынок <span class="count">${S.market.length} ИГРОКОВ</span></h2><div class="hint">Ищи игроков именно по игровому нику. Сильный новичок автоматически попадёт в стартовую пятёрку вместо слабейшего. Любой трансфер снижает сыгранность — команде нужно время на адаптацию.</div><div class="market-summary"><div><span>БЮДЖЕТ · СЫГРАННОСТЬ ${Math.round(S.chemistry)}%</span><br><strong>${fmt(S.money)}</strong></div><div style="text-align:right"><span>СВОБОДНЫХ МЕСТ</span><br><strong>${Math.max(0,8-S.squad.length)}</strong></div></div><div class="market-toolbar"><input id="marketSearch" class="market-search" placeholder="Найти игрока по нику: donk, ZywOo..." value="${marketSearch.replaceAll('&','&amp;').replaceAll('\"','&quot;')}"><select id="marketSort" class="market-sort"><option value="rating" ${marketSort==='rating'?'selected':''}>По рейтингу</option><option value="price" ${marketSort==='price'?'selected':''}>Сначала дешевле</option><option value="age" ${marketSort==='age'?'selected':''}>По возрасту</option></select></div><div class="market-grid">${list.map(x=>marketCard(x.p,x.i)).join('')||'<div class="market-empty">Игрок с таким ником не найден.<br>Попробуй другое написание.</div>'}</div><div class="market-section"><h2>Продать игрока</h2><div class="hint">Получишь 65% от стоимости. Подписание стоит +8% агентских.</div>${S.squad.map((p,i)=>`<div class="row">${info(p)}${btn('sell',i,'+'+fmt(Math.round(price(p)*.65)),S.squad.length<=5||!!seasonRun?.running)}</div>`).join('')}</div>`},
+  top:()=>{const list=table10();return `<h2>Топ-10 команд <span class="count">ПО СИЛЕ СЕЙЧАС</span></h2><div class="hint">Меняется после каждого турнира. Нажми на команду, чтобы увидеть состав.</div>${list.slice(0,10).map(([n,v],i)=>{const was=(S.prevRank||[]).indexOf(n),d=was<0?0:was-i;const five=n==='NAVI'?S.squad.slice(0,5):roster(n);return `<details class="rank ${n==='NAVI'?'me':''}" data-d="t_${n}" ${opened['t_'+n]?'open':''}><summary><i>${i+1}</i>${teamLogo(n)}<b>${n}</b><em class="${d>0?'growth-up':d<0?'growth-down':'growth-same'}">${d>0?'▲'+d:d<0?'▼'+-d:''}</em><span>${Math.round(v)}</span></summary>${five.map(p=>`<div class="kv"><span>${p.nick} <small>${pl(p.age,'год','года','лет')}</small></span><b>${p.skill}</b></div>`).join('')}</details>`}).join('')}${list.findIndex(x=>x[0]==='NAVI')>9?`<div class="hint">NAVI сейчас на ${list.findIndex(x=>x[0]==='NAVI')+1} месте.</div>`:''}${S.news?.length?`<h2>Новости трансферов</h2><div class="list">${S.news.map(t=>`<div class="kv"><span>${t}</span></div>`).join('')}</div>`:''}`},
+  team:()=>{
+    const row=(p,i)=>`<button class="pl ${i<5?'':'bench'}" data-a="sel" data-i="${i}">${face(p)}<span><b>${p.nick}</b><small>${p.role} · ${pl(p.age,'год','года','лет')} · форма ${p.form>0?'+':''}${p.form}</small></span><em>${p.skill}</em><i>⇄</i></button>`;
+    let sheet='';
+    if(pick!==null&&S.squad[pick]){
+      const x=S.squad[pick],now=power();
+      const opts=S.squad.map((p,j)=>({p,j})).filter(o=>(o.j<5)!==(pick<5)).map(({p,j})=>{const q=S.squad;[q[pick],q[j]]=[q[j],q[pick]];const d=power()-now;[q[pick],q[j]]=[q[j],q[pick]];return `<button class="pl" data-a="swap" data-i="${j}">${face(p)}<span><b>${p.nick}</b><small>${p.role} · OVR ${p.skill}</small></span><em class="${d>0?'growth-up':d<0?'growth-down':'growth-same'}">${d>0?'+':''}${d}</em></button>`}).join('');
+      sheet=`<div class="shade"><div class="sheet"><h2>${pick<5?'Кем заменить':'Вместо кого поставить'} ${x.nick}?</h2>${opts?`<div class="hint">Цифра справа показывает, как изменится сила команды. Замена отнимает 2% сыгранности.</div>${opts}`:'<div class="hint">Запасных пока нет. Купи игрока во вкладке «Трансферы».</div>'}<button class="close" data-a="cancel">Отмена</button></div></div>`;
+    }
+    return `<h2>Основа <span class="count">СИЛА КОМАНДЫ ${power()}</span></h2><div class="hint">Нажми на игрока, чтобы заменить его.</div>${S.squad.slice(0,5).map(row).join('')}<h2>Запас</h2>${S.squad.length>5?S.squad.slice(5).map((p,i)=>row(p,i+5)).join(''):'<div class="hint">Пусто</div>'}${sheet}`;
+  },
+  market:()=>{const list=S.market.map((p,i)=>({p,i})).filter(x=>x.p.nick.toLowerCase().includes(marketSearch.trim().toLowerCase()));list.sort((a,b)=>marketSort==='price'?price(a.p)-price(b.p):marketSort==='age'?a.p.age-b.p.age:b.p.skill-a.p.skill);return `<h2>Трансферный рынок <span class="count">${S.market.length} ИГРОКОВ</span></h2><div class="hint">Ищи игроков именно по игровому нику. Новичок сразу встанет в основу, если он сильнее игрока той же роли. Любой трансфер снижает сыгранность — команде нужно время на адаптацию.</div><div class="market-summary"><div><span>БЮДЖЕТ · СЫГРАННОСТЬ ${Math.round(S.chemistry)}%</span><br><strong>${fmt(S.money)}</strong></div><div style="text-align:right"><span>СВОБОДНЫХ МЕСТ</span><br><strong>${Math.max(0,8-S.squad.length)}</strong></div></div><div class="market-toolbar"><input id="marketSearch" class="market-search" placeholder="Найти игрока по нику: donk, ZywOo..." value="${marketSearch.replaceAll('&','&amp;').replaceAll('\"','&quot;')}"><select id="marketSort" class="market-sort"><option value="rating" ${marketSort==='rating'?'selected':''}>По рейтингу</option><option value="price" ${marketSort==='price'?'selected':''}>Сначала дешевле</option><option value="age" ${marketSort==='age'?'selected':''}>По возрасту</option></select></div><div class="market-grid">${list.map(x=>marketCard(x.p,x.i)).join('')||'<div class="market-empty">Игрок с таким ником не найден.<br>Попробуй другое написание.</div>'}</div><div class="market-section"><h2>Продать игрока</h2><div class="hint">Получишь 65% от стоимости. Подписание стоит +8% агентских.</div>${S.squad.map((p,i)=>`<div class="row">${info(p)}${btn('sell',i,'+'+fmt(Math.round(price(p)*.65)),S.squad.length<=5||!!seasonRun?.running)}</div>`).join('')}</div>`},
   match:()=>{
     if(seasonRun?.running){
       const ev=seasonRun.events[Math.max(0,seasonRun.index-1)];
       if(!ev)return '<div class="empty-note">Подготовка турнира…</div>';
-      const last=ev.navMatch[ev.navMatch.length-1];
-      const won=ev.place===1, placeText=['','ЧЕМПИОНЫ','ФИНАЛИСТЫ','3 МЕСТО','4 МЕСТО','ВЫЛЕТ'][Math.min(5,ev.place)]||'УЧАСТИЕ';
-      return `<div class="season-hero"><div class="eyebrow">СЕЗОН ${S.season} · ТУРНИР ${seasonRun.index} / ${seasonRun.events.length}</div><h3>${ev.name}</h3><p>${ev.kind} · ${placeText}</p><div class="progress-track"><span style="width:${seasonRun.index/seasonRun.events.length*100}%"></span></div></div><div class="broadcast"><div class="broadcast-top"><span>ПОСЛЕДНИЙ МАТЧ NAVI</span><strong>${won?'🏆 ТИТУЛ':'ТУРНИР ЗАВЕРШЁН'}</strong></div><div class="broadcast-stage"><div class="broadcast-title">${last?.winner==='NAVI'?'ПОБЕДА NAVI':'МАТЧ ЗАВЕРШЁН'}</div><div class="matchup"><div class="club ${last?.winner==='NAVI'?'winner':''}"><b>NAVI</b><small>${last?.a==='NAVI'?'Наш клуб':'Соперник'}</small></div><div><div class="series-score">${last?.score||'—'}</div><div class="vs">BO3</div></div><div class="club ${last?.winner!=='NAVI'?'winner':''}"><b>${last?.a==='NAVI'?last?.b:last?.a}</b><small>${last?.winner!=='NAVI'?'Победитель':'Соперник'}</small></div></div><div class="map-score">${(last?.maps||[]).map((m,i)=>{const q=m.split(':');const score=last?.a==='NAVI'?m:`${q[1]}:${q[0]}`;return `<span class="map-chip">Карта ${i+1} · ${score}</span>`}).join('')}</div></div><div class="broadcast-note">${won?'NAVI забирает кубок!':'NAVI завершает турнир.'} Финал: <b>${ev.final}</b> обыграла <b>${ev.runner}</b>. ${ev.upsets?`Сенсаций на турнире: ${ev.upsets}.`:''} ${ev.mvp?`MVP: <b>${ev.mvp}</b>.`:''}</div><div class="broadcast-stage" style="padding-top:8px"><div class="broadcast-title" style="font-size:14px">ПУТЬ NAVI</div><div class="path-list">${ev.navMatch.map((m,i)=>{const opponent=m.a==='NAVI'?m.b:m.a;const q=m.score.split(':');const score=m.a==='NAVI'?m.score:`${q[1]}:${q[0]}`;return `<div class="path-item"><span class="path-round">${i+1}</span><div><b>${m.stage||'Матч'}</b><small>NAVI — ${opponent}</small></div><span class="path-result">${score}</span><span>${m.winner==='NAVI'?'✓':'×'}</span></div>`}).join('')}</div></div></div><div class="season-goal"><div><b>Дальше по календарю</b><small>${seasonRun.index<seasonRun.events.length?seasonRun.events[seasonRun.index].name:'Подведение итогов сезона'}</small></div><b>${seasonRun.index}/${seasonRun.events.length}</b></div><button class="season-action" data-a="skipEvent">${seasonRun.index<seasonRun.events.length?'ПРОПУСТИТЬ АНИМАЦИЮ':'ЗАВЕРШИТЬ'}</button><div class="hint">Следующий турнир появится автоматически. Можно ускорить показ.</div>`;
+      const n=seasonRun.index,total=seasonRun.events.length;
+      const medal=e=>['','🏆','🥈','🥉'][e.place]||'✕';
+      const dots=seasonRun.events.map((e,i)=>`<i class="${i<n?(e.place<4?'ok':'no'):''} ${i===n-1?'now':''}">${i<n?medal(e):i+1}</i>`).join('');
+      const game=m=>{const us=m.a==='NAVI',q=m.score.split(':'),win=m.winner==='NAVI';return `<div class="game ${win?'w':'l'}"><i>${win?'✓':'✕'}</i><span><small>${m.stage}</small><b>NAVI — ${us?m.b:m.a}</b></span><em>${us?m.score:q[1]+':'+q[0]}</em></div>`};
+      const top=ev.mode==='swiss'?4:2,passed=ev.navMatch.some(m=>m.stage==='Полуфинал');
+      let first;
+      if(ev.mode==='playoff')first=ev.navMatch.filter(m=>m.stage==='Четвертьфинал').map(game).join('');
+      else first='';
+      const play=ev.navMatch.filter(m=>m.stage==='Полуфинал'||m.stage==='Гранд-финал').map(game).join('');
+      const title=['','Чемпионы!','Проиграли в финале','Проиграли в полуфинале'][ev.place]||{groups:'Не вышли из группы',swiss:'Не прошли швейцарку',playoff:'Вылет в четвертьфинале'}[ev.mode];
+      const money=Math.round(ev.prize*([0,1,.45,.2][ev.place]||0))+9000;
+      return `<div class="dots">${dots}</div><div class="thead"><small>Турнир ${n} из ${total}</small><h3>${ev.name}</h3></div><div class="step">${first}</div>${passed?`<div class="step s2"><h4>Плей-офф</h4>${play}</div>`:''}<div class="step s3"><div class="res p${Math.min(ev.place,4)}"><div class="medal">${medal(ev)}</div><div class="place">${title}</div><div class="cash">+${fmt(money)}</div><div class="xp">+${[0,100,60,35][ev.place]||15} XP · уровень ${mlvl()}</div>${Math.floor(((S.xp||0)-([0,100,60,35][ev.place]||15))/300)+1<mlvl()?`<div class="lvlup">⬆ Новый уровень ${mlvl()}!</div>`:""}</div></div><div class="dock"><button class="season-action" data-a="skipEvent">${n<total?'Следующий турнир':'Итоги сезона'}</button>${n<total?'<button class="close" data-a="skipAll">⏩ Сразу к итогам сезона</button>':''}</div>`;
     }
     if(seasonRun?.summary){
       const z=seasonRun.summary;const place=e=>e.place===1?'🏆 Чемпионы':e.place===2?'🥈 Финал':e.place===3?'🥉 3 место':`${e.place} место`;
-      return `<div class="season-result"><div class="eyebrow">СЕЗОН ${z.season} ЗАВЕРШЁН</div><h3>${z.champ>=3?'ДОМИНИРОВАНИЕ!':z.champ>=1?'ЕСТЬ ТРОФЕЙ!':'СЕЗОН БЕЗ ТИТУЛОВ'}</h3><p>${z.champ>=3?'NAVI провела мощный сезон и забрала несколько кубков.':z.champ>=1?'Команда доказала, что может бороться за титулы.':'Пора менять подход: составу не хватило стабильности.'}</p><div class="result-statline"><div><b>${z.champ}</b><small>ТРОФЕЕВ</small></div><div><b>${z.wins}</b><small>ПОБЕД В СЕРИЯХ</small></div><div><b>${fmt(z.prize)}</b><small>ПРИЗОВЫЕ</small></div></div><p style="margin-top:10px">${z.sponsorBonus?`Бонус спонсора за результат: <b style="color:var(--green)">+${fmt(z.sponsorBonus)}</b>`:'Спонсорский бонус не получен — в следующем сезоне нужно бороться за титулы.'}</p></div><h2>Как прошёл сезон</h2><div class="trophy-strip">${z.events.map(e=>`<div class="trophy"><small>${e.name}</small><b>${place(e)}</b><small>Финал: ${e.final}</small></div>`).join('')}</div><h2>Финансы сезона</h2><div class="economy-grid"><div class="economy-card good"><small>ВСЕ ДОХОДЫ</small><b>${fmt(z.income||0)}</b></div><div class="economy-card bad"><small>ВСЕ РАСХОДЫ</small><b>${fmt(z.expenses||0)}</b></div><div class="economy-card ${z.net>=0?'good':'bad'}"><small>ИТОГ СЕЗОНА</small><b>${z.net>=0?'+':''}${fmt(z.net||0)}</b></div><div class="economy-card"><small>БАЛАНС КЛУБА</small><b>${fmt(S.money)}</b></div></div><div class="hint">Спонсор: ${fmt(z.sponsorBase||0)} · Призовые: ${fmt(z.prize)} · Участие: ${fmt(z.participation||0)}<br>Зарплаты: ${fmt(z.salaryCost||0)} · Штаб: ${fmt(z.staffCost||0)}</div><h2>Развитие состава</h2>${S.lastGrowth.sort((a,b)=>b.delta-a.delta).map(g=>`<div class="player-growth"><div><b>${g.nick}</b><div class="hint">${g.age} лет · ${g.before} → ${g.after} OVR</div></div><span class="${g.delta>0?'growth-up':g.delta<0?'growth-down':'growth-same'}">${g.delta>0?'+':''}${g.delta}</span></div>`).join('')}<button class="season-action" data-a="closeReport">ВЕРНУТЬСЯ К КАРЬЕРЕ</button>`;
+      const kv=(t,v,c='')=>`<div class="kv"><span>${t}</span><b class="${c}">${v}</b></div>`;
+      const sign=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+      return `<div class="sum"><small>Итоги сезона ${z.season}</small><div class="big-num">${z.champ} 🏆</div><div class="stats"><div><b>${z.wins}</b><small>${pw(z.wins,'победа','победы','побед')}</small></div><div><b>${z.losses}</b><small>${pw(z.losses,'поражение','поражения','поражений')}</small></div><div><b class="${z.net>=0?'growth-up':'growth-down'}">${z.net>=0?'+':'−'}$${Math.round(Math.abs(z.net)/1000)}к</b><small>итог</small></div></div></div><h4>Кто прокачался</h4><div class="grow">${[...S.lastGrowth].sort((a,b)=>b.delta-a.delta).map(g=>`<div class="${g.delta>0?'up':g.delta<0?'down':''}"><b>${g.nick}</b><span>${g.before} → ${g.after}</span><em>${g.delta>0?'▲ '+g.delta:g.delta<0?'▼ '+-g.delta:'='}</em></div>`).join('')}</div><h4>Турниры</h4><div class="cups">${z.events.map(e=>`<div><i>${['','🏆','🥈','🥉'][e.place]||'✕'}</i><small>${e.name}</small></div>`).join('')}</div><details data-d="fin"><summary>Финансы</summary>${kv('Призовые',fmt(z.prize))}${kv('Участие',fmt(z.participation||0))}${kv('Спонсор',fmt((z.sponsorBase||0)+(z.sponsorBonus||0)))}${kv('Зарплаты',sign(-(z.salaryCost||0)))}${kv('Штаб',sign(-(z.staffCost||0)))}${kv('Баланс клуба',fmt(S.money))}</details><button class="season-action" data-a="closeReport">Дальше</button>`;
     }
-    return `<div class="season-hero"><div class="eyebrow">КАРЬЕРА МЕНЕДЖЕРА · СЕЗОН ${S.season}</div><h3>${S.season===1?'Построй династию':S.season===2?'Теперь начинается настоящая карьера':S.season>=5?'Эпоха легенд':'Новая глава карьеры'}</h3><p>Теперь каждое решение имеет цену: контракты, зарплаты, сыгранность, репутация и конкуренты меняются между сезонами.</p></div>${S.careerEvent?`<div class="career-event"><b>СОБЫТИЕ МЕЖСЕЗОНЬЯ · ${S.careerEvent.title}</b><p>${S.careerEvent.text} ${S.careerEvent.cash?`Финансы: <b>${S.careerEvent.cash>0?'+':''}${fmt(S.careerEvent.cash)}</b>.`:''}</p></div>`:''}<h2>Состояние клуба</h2><div class="economy-grid"><div class="economy-card"><small>СЫГРАННОСТЬ</small><b>${Math.round(S.chemistry)}%</b></div><div class="economy-card"><small>МОРАЛЬ</small><b>${Math.round(S.morale)}%</b></div><div class="economy-card"><small>РЕПУТАЦИЯ</small><b>${Math.round(S.reputation)}/100</b></div><div class="economy-card"><small>СПОНСОРСКИЙ УРОВЕНЬ</small><b>${S.sponsorTier}/4</b></div></div><div class="season-goal"><div><b>Ориентировочная зарплата</b><small>Расходы на 42 игровых недели</small></div><b>${fmt(S.squad.reduce((a,p)=>a+wage(p),0)*42)}</b></div><div class="season-goal"><div><b>Финансовая цель</b><small>Не уйти в минус и поднять репутацию до ${Math.min(100,S.reputation+10)}</small></div><b>${fmt(S.money)}</b></div><div class="season-goal"><div><b>Твоя задача</b><small>Выиграй турниры, подними репутацию и открой спонсорские контракты до $390 000</small></div><b>${S.trophies} 🏆</b></div><h2>Развитие организации</h2><div class="season-goal"><div><b>Академия · уровень ${S.academyLevel}/2</b><small>Каждый уровень ускоряет рост молодых игроков.</small></div><button data-a="invest" data-v="academy" ${S.academyLevel>=2||S.money<160000?'disabled':''}>${S.academyLevel>=2?'МАКСИМУМ':'$160 000'}</button></div><div class="season-goal"><div><b>Аналитический штаб · уровень ${S.analysisLevel}/2</b><small>Даёт бонус к силе команды, содержание +$30 000 за сезон.</small></div><button data-a="invest" data-v="analysis" ${S.analysisLevel>=2||S.money<120000?'disabled':''}>${S.analysisLevel>=2?'МАКСИМУМ':'$120 000'}</button></div><div class="season-goal"><div><b>Сила стартовой пятёрки</b><small>${S.squad.slice(0,5).map(p=>p.nick).join(' · ')}</small></div><b>${power()} OVR</b></div><div class="season-goal"><div><b>Трофеи за карьеру</b><small>Всего выиграно турниров</small></div><b>${S.trophies||0} 🏆</b></div><button class="season-action" data-a="play">▶ СИМУЛИРОВАТЬ ВЕСЬ СЕЗОН</button><h2>История клуба</h2>${S.history.length?S.history.slice(0,4).map(h=>`<div class="season-goal"><div><b>Сезон ${h.season}</b><small>${h.events.filter(e=>e.place===1).map(e=>e.name).join(', ')||'Без титулов'}</small></div><b>${h.champ} 🏆</b></div>`).join(''):'<div class="hint">История появится после первого сезона.</div>'}<button class="career-reset" data-a="restart">↻ НАЧАТЬ КАРЬЕРУ ЗАНОВО</button>`;
+    const fold=(id,t,body)=>`<details data-d="${id}" ${opened[id]?'open':''}><summary>${t}</summary>${body}</details>`;
+    const line=(t,v)=>`<div class="season-goal"><b>${t}</b><b>${v}</b></div>`;
+    const warn=S.careerEvent?`<div class="career-event"><b>${S.careerEvent.title}</b><p>${S.careerEvent.text}</p></div>`:'';
+    const shop=`<h2>Улучшения</h2><div class="shop">${SHOP.map(([id,ic,t,sub,cost,max])=>{const l=level(id),full=l>=max;return `<button class="${full?'owned':''}" data-a="invest" data-v="${id}" ${full||S.money<cost?'disabled':''}><i>${ic}</i><b>${t}${max>1?` ${l}/${max}`:''}</b><small>${sub}</small><em>${full?'✓ Куплено':fmt(cost)}</em></button>`}).join('')}</div>`;
+    const play=S.fired?'':`<button class="season-action" data-a="play">▶ Играть сезон ${S.season}</button>`;
+    const goal=ACH.find(a=>!has(a[0]));
+    const career=`<div class="level"><div><b>Менеджер · уровень ${mlvl()}</b><small>${(S.xp||0)%300}/300 XP</small></div><div class="progress-track"><span style="width:${(S.xp||0)%300/3}%"></span></div><div class="how"><b>Опыт дают за каждый турнир</b><span>🏆 +100</span><span>🥈 +60</span><span>🥉 +35</span><span>Участие +15</span></div><small>Каждый уровень добавляет силу команде.<br>${mlvl()>=3?"✅":"🔒"} Уровень 3: игроки 90+<br>${mlvl()>=6?"✅":"🔒"} Уровень 6: игроки 95+</small>${goal?`<div class="goal">🎯 ${goal[1]} <em>+${fmt(goal[2])}</em></div>`:''}</div>`;
+    return `${career}${warn}<div class="hint">Сезон — это 8 турниров. Призовые дают за топ-3. Чем выше сила и сыгранность, тем больше шансов.</div><div class="economy-grid three"><div class="economy-card"><small>Сила</small><b>${power()}</b></div><div class="economy-card"><small>Сыгранность</small><b>${Math.round(S.chemistry)}%</b></div><div class="economy-card"><small>Мораль</small><b>${Math.round(S.morale)}%</b></div></div>${shop}${play}${fold('club','Клуб',line('Репутация',Math.round(S.reputation)+'/100')+line('Спонсор',S.sponsorTier+'/4')+line('Зарплаты за сезон',fmt(S.squad.reduce((t,p)=>t+wage(p),0)*42))+'')}${fold('ach','Достижения: '+ACH.filter(a=>has(a[0])).length+'/'+ACH.length,ACH.map(a=>line((has(a[0])?'✅ ':'🔒 ')+a[1],fmt(a[2]))).join(''))}${fold('hist','История и трофеи: '+(S.trophies||0)+' 🏆',S.history.length?S.history.slice(0,4).map(h=>line('Сезон '+h.season,h.champ+' 🏆')).join(''):'<div class="hint">Пока пусто.</div>')}<button class="career-reset" data-a="restart">↻ Начать карьеру заново</button>`;
   }
 };
-const acts={swap,buy,sell,play,restart,skipEvent:()=>{clearTimeout(seasonTimer);showSeasonEvent()},closeReport:closeSeasonReport,tab:i=>{tab=['team','market','match'][i];pick=null}};
+const acts={okAlert:()=>{S.alert=null},sel:i=>{pick=i},cancel:()=>{pick=null},skipAll:()=>{while(seasonRun?.running)showSeasonEvent()},swap,buy,sell,play,restart,skipEvent:()=>{clearTimeout(seasonTimer);showSeasonEvent()},closeReport:closeSeasonReport,tab:i=>{tab=['team','market','match','top'][i];pick=null}};
 function render(){
-  headerEl.innerHTML=`<div class="topline"><span class="brand">CS2 MANAGER</span><span class="season-pill">СЕЗОН ${S.season} · ${S.trophies||0} 🏆</span></div><div class="wallet-label">БЮДЖЕТ КОМАНДЫ</div><div class="wallet">${fmt(S.money)}</div><div class="subinfo">${S.w} побед · ${S.l} поражений · ${S.pts} очков · сыгранность ${Math.round(S.chemistry)}%</div>`;
-  viewEl.innerHTML=views[tab]()+credits();
-  navEl.innerHTML=['Состав','Трансферы','Сезон'].map((t,i)=>`<button data-a="tab" data-i="${i}" class="${['team','market','match'][i]===tab?'on':''}">${t}</button>`).join('');
+  headerEl.innerHTML=`<div class="topline"><span class="brand">CS2 MANAGER<a class="by" href="https://t.me/navi_newsfan" target="_blank">by: @navi_newsfan</a></span><span class="season-pill">СЕЗОН ${S.season} · ${S.trophies||0} 🏆</span></div><div class="wallet-label">БЮДЖЕТ КОМАНДЫ</div><div class="wallet">${fmt(S.money)}</div><div class="subinfo">${pl(S.w,'победа','победы','побед')} · ${pl(S.l,'поражение','поражения','поражений')} · ${pl(S.pts,'очко','очка','очков')} · сыгранность ${Math.round(S.chemistry)}%</div><button class="hlvl" data-a="tab" data-i="2"><span><b>Уровень ${mlvl()}</b><small>ещё ${300-(S.xp||0)%300} XP до ${mlvl()+1}-го</small></span><u><s style="width:${(S.xp||0)%300/3}%"></s></u></button>`;
+  viewEl.innerHTML=views[tab]()+(tab==='match'?'':credits())+(S.alert&&!seasonRun?.running?`<div class="shade alert"><div class="news"><div class="medal">${S.alert[0]}</div><h3>${S.alert[1]}</h3><p>${S.alert[2]}</p><button class="season-action" data-a="okAlert">Понятно</button></div></div>`:'');
+  const cur=['team','market','match','top'].indexOf(tab);
+  document.body.classList.toggle('season',tab==='match');
+  document.body.classList.toggle('live',!!seasonRun?.running&&tab==='match');
+  document.body.classList.toggle('rep',!!seasonRun?.summary&&!seasonRun.running&&tab==='match');
+  if(!navReady){navReady=true;navEl.innerHTML='<div class="slider"></div>'+['Состав','Трансферы','Сезон','Топ-10'].map((t,i)=>`<button data-a="tab" data-i="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[i]}"/></svg><span>${t}</span></button>`).join('');}
+  navEl.querySelector('.slider').style.transform=`translateX(${cur*100}%)`;
+  navEl.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===cur));
+  const key=tab+(seasonRun?(seasonRun.running?seasonRun.index:'sum'):'');
+  viewEl.classList.remove('enter');if(key!==shown){shown=key;void viewEl.offsetWidth;viewEl.classList.add('enter');}
 }
-let armed=false;
+let armed=false,navReady=false,shown='';
+const opened={};
+document.addEventListener('toggle',e=>{if(e.target.dataset?.d)opened[e.target.dataset.d]=e.target.open},true);
+const ICONS=['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 7M18 15c2.5.7 4 2.800 4 6','M4 8h15l-4-4M20 16H5l4 4','M8 4h8v5a4 4 0 0 1-8 0zM8 6H4c0 3 2 4 4 4M16 6h4c0 3-2 4-4 4M12 13v5M8 20h8','M5 20v-7M12 20V4M19 20v-10'];
 document.addEventListener('input',e=>{if(e.target.id==='marketSearch'){marketSearch=e.target.value;const pos=e.target.selectionStart;render();const el=document.getElementById('marketSearch');if(el){el.focus();el.setSelectionRange(pos,pos)}}});
 document.addEventListener('change',e=>{if(e.target.id==='marketSort'){marketSort=e.target.value;render()}});
 document.addEventListener('click',e=>{
@@ -365,12 +614,13 @@ document.addEventListener('click',e=>{
   if(a==='restart'&&!armed){armed=true;b.classList.add('confirm');b.textContent='ТОЧНО НАЧАТЬ ЗАНОВО? НАЖМИ ЕЩЁ РАЗ';return}
   armed=false;
   if(a==='invest'){invest(b.dataset.v);return;}
+  if(a==='skipAll'){acts[a]();return;}
   if(a==='skipEvent'){acts[a]();return;}
   if(a==='play'){acts[a]();return;}
   if(a==='closeReport'){acts[a]();return;}
   if(acts[a]){acts[a](+b.dataset.i);save();render();}
 });
-try { render(); } catch (err) { console.error('CS2 Manager render error:', err); document.getElementById('view').innerHTML='<div class="row line"><b>Не удалось загрузить карьеру.</b><br>Нажми «Сбросить карьеру» или обнови приложение.</div><button class="big" onclick="localStorage.removeItem(\'cs2career3\');location.reload()">Сбросить карьеру</button>'; }
+try { if(S.run){seasonRun=S.run;tab='match';} render(); } catch (err) { console.error('CS2 Manager render error:', err); document.getElementById('view').innerHTML='<div class="row line"><b>Не удалось загрузить карьеру.</b><br>Нажми «Сбросить карьеру» или обнови приложение.</div><button class="big" onclick="localStorage.removeItem(\'cs2career4\');localStorage.removeItem(\'cs2career3\');location.reload()">Сбросить карьеру</button>'; }
 </script>
 </body>
 </html>
