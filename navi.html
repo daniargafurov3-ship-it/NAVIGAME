@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CS2 Менеджер</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0f1420;--card:#1a2233;--line:#2c3750;--ink:#f2f4f8;--mute:#8f9bb3;--y:#ffe500}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.35 Rubik,system-ui,sans-serif;padding:14px 14px calc(84px + env(safe-area-inset-bottom))}
+header{background:var(--y);color:#111;margin:-14px -14px 0;padding:18px 16px 22px;clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}
+h1{margin:0;font:800 34px/1 'Russo One',Rubik,sans-serif;font-variant-numeric:tabular-nums}
+h2{font:400 18px 'Russo One',sans-serif;margin:16px 0 10px}
+small{display:block;color:var(--mute)}header small{color:#333}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 10px 0 0;margin-bottom:8px;overflow:hidden}
+.row.line{display:flex;justify-content:space-between;padding:12px}
+.ph{width:64px;height:76px;background:linear-gradient(160deg,#33415f,#202a40);display:grid;place-items:center;font:400 22px 'Russo One',sans-serif;color:var(--y);position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+b{font-size:16px}em{font-style:normal;color:var(--y);font-weight:800;margin-left:6px}
+button{border:0;border-radius:8px;padding:10px 12px;background:var(--line);color:var(--ink);font:600 13px Rubik,sans-serif}
+button:disabled{opacity:.4}
+.big{width:100%;background:var(--y);color:#111;font-size:17px;padding:16px;margin:4px 0 12px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;background:none;color:var(--mute)}nav button.on{background:var(--y);color:#111}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Russo+One&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><h1 id="money"></h1><small id="info"></small></header>
+<main id="view"></main>
+<nav id="nav"></nav>
+<script>
+const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand()}
+const KEY='cs2career2';
+const rnd=(a,b)=>Math.floor(a+Math.random()*(b-a+1));
+const P=r=>r.split(';').map(x=>{const [nick,role,skill,age]=x.split(',');return {nick,role,skill:+skill,age:+age,form:0}});
+const NAVI='Aleksib,Капитан,76,29;w0nderful,Снайпер,87,22;makazze,Энтри,85,19;iM,Люркер,82,25;b1t,Опорник,86,23';
+const OTHERS='ZywOo,Снайпер,97,26;ropz,Люркер,91,27;flameZ,Энтри,89,23;mezii,Опорник,82,28;jL,Энтри,84,27;donk,Энтри,98,19;sh1ro,Снайпер,91,25;magixx,Опорник,82,23;zont1x,Опорник,80,22;tN1R,Люркер,83,25;m0NESY,Снайпер,95,21;NiKo,Энтри,92,29;kyousuke,Энтри,87,18;TeSeS,Опорник,82,26;karrigan,Капитан,74,36;torzsi,Снайпер,87,24;Spinx,Люркер,86,26;xertioN,Энтри,87,22;PR,Опорник,83,21;xelex,Люркер,82,19';
+const price=p=>Math.round((p.skill-60)**2*400*(p.age<22?1.3:1)/1000)*1000;
+const wage=p=>Math.round((p.skill-60)**2*6/10)*10+1000;
+const fmt=n=>'$'+n.toLocaleString('ru-RU');
+const market=()=>P(OTHERS).filter(p=>!S||!S.squad.some(q=>q.nick===p.nick)).sort(()=>Math.random()-.5).slice(0,8);
+function fresh(){return {money:300000,week:1,season:1,pts:0,w:0,l:0,squad:P(NAVI),market:P(OTHERS).sort(()=>Math.random()-.5).slice(0,8),log:[]}}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.squad)S=fresh();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let tab='team';
+const starters=()=>S.squad.slice(0,5);
+function power(){
+  const five=starters();
+  const base=five.reduce((s,p)=>s+p.skill+p.form,0)/5;
+  return Math.round(base-(5-new Set(five.map(p=>p.role)).size)*3);
+}
+function play(){
+  const me=power(), foe=rnd(77,89)+(S.season-1)*2;
+  const chance=1/(1+Math.pow(10,(foe-me)/20));
+  let a=0,b=0;
+  while(a<13&&b<13) Math.random()<.5+(chance-.5)*.5?a++:b++;
+  const win=a>b;
+  const prize=win?25000+foe*200:5000;
+  const salaries=S.squad.reduce((s,p)=>s+wage(p),0);
+  S.money+=prize-salaries;
+  win?(S.w++,S.pts+=3):S.l++;
+  S.squad.forEach((p,i)=>{
+    p.form=Math.max(-5,Math.min(5,p.form+(i<5?(win?1:-1):0)));
+    if(i<5&&p.age<23&&p.skill<95&&Math.random()<.25)p.skill++;
+  });
+  S.log.unshift(`${win?'Победа':'Поражение'} ${a}:${b}. Призовые ${fmt(prize)}, зарплаты ${fmt(salaries)}`);
+  S.log=S.log.slice(0,8);
+  if(++S.week>10){
+    const bonus=S.pts*5000;
+    S.money+=bonus;
+    S.log.unshift(`Сезон ${S.season} окончен: ${S.pts} очков, бонус спонсора ${fmt(bonus)}`);
+    S.season++;S.week=1;S.pts=S.w=S.l=0;
+    S.squad.forEach(p=>{p.age++;if(p.age>27)p.skill-=rnd(0,3)});
+  }
+  if(S.week%3===1)S.market=market();
+}
+let pick=null;
+function swap(i){
+  if(pick===null)pick=i;
+  else{[S.squad[pick],S.squad[i]]=[S.squad[i],S.squad[pick]];pick=null}
+}
+function buy(i){
+  const p=S.market[i];
+  if(S.money<price(p)||S.squad.length>=8)return;
+  S.money-=price(p);S.squad.push(p);S.market.splice(i,1);
+}
+function sell(i){
+  if(S.squad.length<=5)return;
+  S.money+=Math.round(price(S.squad[i])*.7);S.squad.splice(i,1);pick=null;
+}
+function restart(){S=fresh();pick=null}
+// Свободные фото из Википедии
+const WIKI={b1t:'B1t',w0nderful:'W0nderful',Aleksib:'Aleksib',iM:'IM (gamer)',ZywOo:'ZywOo',ropz:'Ropz',m0NESY:'M0NESY',NiKo:'NiKo',donk:'Donk (gamer)',sh1ro:'Sh1ro',karrigan:'Karrigan',flameZ:'FlameZ',Spinx:'Spinx',jL:'JL (gamer)'};
+const PHOTO={},CREDIT={};
+async function loadPhotos(){
+  try{
+    const q=new URLSearchParams({action:'query',format:'json',origin:'*',redirects:1,prop:'pageimages',piprop:'thumbnail|name',pithumbsize:200,pilicense:'free',pilimit:50,titles:Object.values(WIKI).join('|')});
+    const d=(await (await fetch('https://en.wikipedia.org/w/api.php?'+q)).json()).query;
+    for(const [nick,title] of Object.entries(WIKI)){
+      let t=title;
+      for(const m of [...(d.normalized||[]),...(d.redirects||[])]) if(m.from===t)t=m.to;
+      const pg=Object.values(d.pages).find(x=>x.title===t);
+      if(pg&&pg.thumbnail){PHOTO[nick]=pg.thumbnail.source;CREDIT[nick]='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(pg.pageimage)}
+    }
+    render();
+  }catch(e){}
+}
+const credits=()=>Object.keys(CREDIT).length?'<small>Фото, авторы и лицензии: '+Object.entries(CREDIT).map(([n,u])=>`<a href="${u}" target="_blank" style="color:inherit">${n}</a>`).join(', ')+'</small>':'';
+const info=p=>`<div class="ph">${p.nick.slice(0,2)}<img src="${PHOTO[p.nick]||'photos/'+p.nick+'.png'}" alt="" onerror="this.remove()"></div><div><b>${p.nick}</b><em>${p.skill}</em><small>${p.role}, форма ${p.form>0?'+':''}${p.form}</small><small>зарплата ${fmt(wage(p))}</small></div>`;
+const btn=(act,i,text,off)=>`<button data-a="${act}" data-i="${i}" ${off?'disabled':''}>${text}</button>`;
+const views={
+  team:()=>`<h2>Основа, сила ${power()}</h2>`+S.squad.map((p,i)=>(i===5?'<h2>Запас</h2>':'')+`<div class="row">${info(p)}${btn('swap',i,pick===i?'Выбран':pick===null?'Замена':'Сюда')}</div>`).join('')+'<small>Замена: нажми на двух игроков. Одинаковые роли в основе снижают силу.</small>',
+  market:()=>'<h2>Купить</h2>'+S.market.map((p,i)=>`<div class="row">${info(p)}${btn('buy',i,fmt(price(p)),S.money<price(p)||S.squad.length>=8)}</div>`).join('')+'<h2>Продать</h2>'+S.squad.map((p,i)=>`<div class="row">${info(p)}${btn('sell',i,'+'+fmt(Math.round(price(p)*.7)),S.squad.length<=5)}</div>`).join(''),
+  match:()=>`<h2>Неделя ${S.week} из 10</h2><div class="row line">Победы ${S.w}, поражения ${S.l}<b>${S.pts} очков</b></div>`+(S.money<0?'<p>Бюджет в минусе: продай игрока, чтобы играть дальше.</p>':'')+btn('play',0,'Сыграть матч',S.money<0).replace('<button','<button class="big"')+S.log.map(t=>`<div class="row line">${t}</div>`).join('')+'<p>'+btn('restart',0,'Начать карьеру заново')+'</p>'
+};
+const acts={swap,buy,sell,play,restart,tab:i=>{tab=['team','market','match'][i];pick=null}};
+function render(){
+  money.textContent=fmt(S.money);
+  document.getElementById('info').textContent=`Сезон ${S.season}, неделя ${S.week}`;
+  view.innerHTML=views[tab]()+credits();
+  nav.innerHTML=['Состав','Трансферы','Матчи'].map((t,i)=>`<button data-a="tab" data-i="${i}" class="${['team','market','match'][i]===tab?'on':''}">${t}</button>`).join('');
+}
+let armed=false;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  const a=b.dataset.a;
+  if(a==='restart'&&!armed){armed=true;b.textContent='Точно? Нажми ещё раз';return}
+  armed=false;
+  acts[a](+b.dataset.i);save();render();
+});
+render();loadPhotos();
+</script>
+</body>
+</html>
